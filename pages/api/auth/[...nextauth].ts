@@ -67,6 +67,11 @@ export const authOptions = {
       authorization: discordAuthUrl,
       clientId: process.env.DISCORD_CLIENT_ID || '',
       clientSecret: process.env.DISCORD_SECRET || '',
+      // Discord now includes an iss parameter in its OAuth authorization callback.
+      // This follows RFC 9207 , which allows OAuth providers to identify themselves in authorization responses.
+      // The problem is that older versions of NextAuth use the openid-client library, which validates this parameter.
+      // If the provider configuration doesn't have an issuer configured, openid-client throws an exception.
+      issuer: "https://discord.com",
     }),
   ],
   adapter: PrismaAdapter(prisma),
